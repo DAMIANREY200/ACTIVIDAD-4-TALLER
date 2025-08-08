@@ -1,0 +1,148 @@
+novaDigital – Plataforma Interna de Gestión de Proyectos
+
+ Resumen Ejecutivo
+
+ Descripción
+NovaDigital es una plataforma web interna desarrollada para centralizar la **gestión de proyectos, tareas y asignación de recursos** en la agencia de transformación digital NovaDigital.  
+Permite a los administradores crear proyectos, asignar responsables, monitorear el avance y registrar el historial de actividades, todo en un entorno seguro y accesible vía web.
+
+ Problema Identificado
+La agencia carecía de un sistema unificado para gestionar proyectos internos, dependiendo de hojas de cálculo dispersas y comunicaciones informales. Esto provocaba:
+- Retrasos en entregas.
+- Poca trazabilidad de avances.
+- Asignación ineficiente de tareas.
+
+ Solución
+Una plataforma web interna bajo arquitectura **MVC** con:
+- **Autenticación y control de acceso por roles**.
+- **Gestión de proyectos y tareas**.
+- **Dashboard en tiempo real**.
+- **Historial de cambios**.
+- **Seguridad en sesiones y contraseñas**.
+
+ Arquitectura
+![Arquitectura](docs/arquitectura.png)
+
+- **Frontend**: JSP + Bootstrap
+- **Backend**: Java (Jakarta EE 8) con Servlets y JSTL
+- **Base de datos**: MySQL
+- **Servidor de aplicación**: Apache Tomcat 9
+- **Control de versiones**: GitHub
+
+
+ Tabla de Contenidos
+1. [Requerimientos](#requerimientos)
+2. [Instalación](#instalación)
+3. [Configuración](#configuración)
+4. [Uso](#uso)
+5. [Contribución](#contribución)
+6. [Roadmap](#roadmap)
+7. [Licencia](#licencia)
+
+ Requerimientos
+
+ Servidores
+- Apache Tomcat 9
+- MySQL 8 o superior
+
+ Paquetes Adicionales
+- Bootstrap 5 (CDN)
+- JSTL 1.2
+- MySQL Connector/J 8.0
+ Versión de Java
+- JDK 21 (compatibilidad garantizada)
+
+ Instalación
+
+ 1. Instalar el ambiente de desarrollo
+```bash
+#Clonar el repositorio
+git clone https://github.com/tuusuario/novadigital-proyectos.git
+cd novadigital-proyectos
+
+# Abrir en NetBeans y configurar Tomcat 9
+2. Configurar base de datos
+sql
+
+CREATE DATABASE novadigital_db;
+USE novadigital_db;
+SOURCE scripts/schema.sql;
+3. Ejecutar pruebas manualmente
+Abrir navegador: http://localhost:8080/novadigital
+
+Usuario demo: admin / admin123
+
+4. Implementar en producción (ejemplo Heroku)
+Subir WAR generado a Heroku con Tomcat Buildpack o servidor en nube.
+
+Configurar variables de entorno de conexión a BD.
+
+ Configuración
+Archivos
+src/main/webapp/WEB-INF/web.xml – Configuración de servlets y seguridad.
+
+src/main/resources/config.properties – Parámetros de conexión a BD.
+
+Requerimientos
+Usuario y contraseña de BD configurados en config.properties.
+
+Puerto de servidor definido (por defecto 8080).
+
+ Uso
+Usuario Final
+Iniciar sesión con credenciales asignadas.
+
+Ver proyectos activos y tareas asignadas.
+
+Actualizar estado de las tareas y agregar comentarios.
+
+Usuario Administrador
+Crear/editar/eliminar proyectos.
+
+Asignar colaboradores.
+
+Monitorear avances mediante dashboard.
+
+Revisar historial de cambios.
+ Contribución
+Hacer un fork del repositorio.
+
+Clonar el fork:
+
+
+git clone https://github.com/tuusuario/novadigital-proyectos.git
+Crear una rama nueva:
+
+
+git checkout -b feature/nueva-funcionalidad
+Realizar cambios y hacer commit:
+
+
+
+git commit -m "Agrega nueva funcionalidad"
+Subir cambios:
+
+
+git push origin feature/nueva-funcionalidad
+Crear Pull Request en GitHub y esperar revisión.
+
+ Roadmap
+Integración con API de notificaciones por correo.
+
+ Exportación de reportes en PDF y Excel.
+
+Control de tiempo por tarea.
+
+ Versión móvil optimizada.
+
+ Licencia
+Este proyecto se distribuye bajo licencia MIT. Ver archivo LICENSE para más detalles.
+
+
+
+---
+ Producto Final
+
+- **Video de demostración** → puedes grabar en OBS Studio una navegación mostrando login, creación de proyecto, asignación de tarea y dashboard.  
+- **Acceso al producto en la nube** → si decides subirlo a Heroku, Railway o un VPS, incluir la URL.  
+- **WAR/JAR** → exportar desde NetBeans → *Clean and Build* → carpeta `dist
